@@ -1,0 +1,40 @@
+{
+  "version": "1.1.2",
+  "datum": "2026-10-14",
+  "matlab": "R2026b",
+  "repo": "https://github.com/polcardis/polcardis.github.io",
+  "dateien": {
+    "web": {
+      "name": "POLCARDIS_Setup_Web.exe",
+      "mb": 3.5
+    },
+    "offline": {
+      "name": "POLCARDIS_Setup_Offline.exe",
+      "mb": 1039.2
+    },
+    "matlab": {
+      "name": "POLCARDIS_MATLAB.mltbx",
+      "mb": 0.8
+    }
+  },
+  "aenderungen": {
+    "de": [
+      "Erste veröffentlichte Version als eigenständige Anwendung",
+      "NightShift (dunkles Erscheinungsbild) für alle Fenster",
+      "Schnellerer Polplan: flüssiger Slider, Zoom und Verschieben mit der Maus",
+      "Startbildschirm, Ladeanimation und Hinweis auf neue Versionen"
+    ],
+    "en": [
+      "First release as a standalone application",
+      "NightShift (dark appearance) for all windows",
+      "Faster pole plan: smooth slider, zoom and pan with the mouse",
+      "Start screen, loading animation and update notice"
+    ],
+    "es": [
+      "Primera versión publicada como aplicación independiente",
+      "NightShift (apariencia oscura) en todas las ventanas",
+      "Polplan más rápido: slider fluido, zoom y desplazamiento con el ratón",
+      "Pantalla de inicio, animación de carga y aviso de nuevas versiones"
+    ]
+  }
+}

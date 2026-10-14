@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLCARDIS – Polplan Generation &amp; Kinematic Analysis</title>
+<meta name="description" content="POLCARDIS: Haupt- und Nebenpole ebener Stabtragwerke – Systemeingabe, Systemskizze und reduzierter Polplan. Kostenloser Download für Windows.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<script>
+  // Einstieg: zuerst nur Logo + Hintergrund, dann der Rest (überspringbar)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('intro');
+  // immer oben beginnen: keine gemerkte Scrollposition, kein Sprung zu #anker
+  // (la página empieza siempre arriba)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  addEventListener('load', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+</script>
+<style>
+  :root {
+    --navy: #071b2d; --navy2: #0b2540; --flaeche: #ffffff; --grund: #f5f7fa;
+    --text: #263441; --text2: #5d6d7e; --rand: #dce3e9;
+    --primaer: #12658a; --primaer2: #0e5372; --cyan: #1fb6f0; --hell: #edf3f7;
+    --ok: #1f8a5b; --warn: #b7791f;
+    --radius: 10px; --schatten: 0 6px 24px rgba(7,27,45,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: var(--text); background: var(--grund); }
+  a { color: var(--primaer); }
+  .breite { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Kopf */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(7,27,45,.97);
+               backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  /* Kopfleiste über die ganze Breite: Logo links, Menü rechts am Rand */
+  header.top .breite { display: flex; align-items: center; gap: 18px; height: 64px;
+                       max-width: none; padding: 0 clamp(16px, 2.5vw, 40px); }
+  header.top img { height: 34px; }
+  header.top nav { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+  header.top nav a { color: #c9d6e2; text-decoration: none; font-size: 14.5px; }
+  header.top nav a:hover { color: #fff; }
+  .sprache { display: flex; border: 1px solid rgba(255,255,255,.18); border-radius: 6px; overflow: hidden; }
+  .sprache button { background: none; border: 0; color: #c9d6e2; padding: 4px 9px; font: inherit;
+                    font-size: 13px; cursor: pointer; }
+  .sprache button.an { background: var(--primaer); color: #fff; }
+
+  /* Bühne */
+  .buehne { background: radial-gradient(ellipse at 50% 35%, #0e2a47 0%, #071b2d 58%, #030e19 100%);
+            color: var(--hell); text-align: center; padding: 72px 0 84px; }
+  .buehne .logo { width: min(720px, 92%); height: auto; }
+  .buehne .unter { margin: 10px 0 0; letter-spacing: .32em; font-size: clamp(11px, 1.6vw, 15px);
+                   color: #c9d6e2; text-transform: uppercase; }
+  .buehne p.lead { max-width: 680px; margin: 26px auto 30px; font-size: 18px; color: #c9d6e2; }
+  .knopf { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 8px;
+           background: var(--primaer); color: #fff; text-decoration: none; font-weight: 600;
+           border: 1px solid transparent; transition: background .15s, transform .15s; }
+  .knopf:hover { background: var(--primaer2); transform: translateY(-1px); }
+  .knopf.zweit { background: transparent; color: var(--primaer); border-color: var(--rand); }
+  .knopf.zweit:hover { background: #eef4f8; }
+  .buehne .knopf.zweit { color: #dfe8f0; border-color: rgba(255,255,255,.25); }
+  .buehne .knopf.zweit:hover { background: rgba(255,255,255,.06); }
+  .marke { display: block; margin-top: 18px; font-size: 13.5px; color: #9fb3c6; }
+
+  section { padding: 72px 0; }
+  section h2 { font-size: 30px; margin: 0 0 10px; color: var(--navy); }
+  section .einl { color: var(--text2); max-width: 760px; margin: 0 0 34px; }
+
+  /* Funktionen */
+  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius);
+           padding: 22px; box-shadow: var(--schatten); }
+  .karte h3 { margin: 6px 0 6px; font-size: 18px; color: var(--navy); }
+  .karte p { margin: 0; color: var(--text2); font-size: 15px; }
+  .karte svg { width: 30px; height: 30px; color: var(--primaer); }
+
+  /* "Mehr erfahren": ausklappbare Details */
+  .mehr-knopf { text-align: center; margin-top: 28px; }
+  .mehr-knopf .pfeil { display: inline-block; transition: transform .35s; }
+  .mehr-knopf button[aria-expanded="true"] .pfeil { transform: rotate(180deg); }
+  button.knopf { font: inherit; font-weight: 600; cursor: pointer; }
+  .mehr { display: grid; grid-template-rows: 0fr; opacity: 0;
+          transition: grid-template-rows .6s cubic-bezier(.45,0,.55,1), opacity .5s; }
+  .mehr.offen { grid-template-rows: 1fr; opacity: 1; }
+  .mehr-innen { overflow: hidden; }
+  .mehr h3.mt { font-size: 22px; color: var(--navy); margin: 44px 0 16px; }
+  .schritte3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .schritte3 .karte b.nr { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+                           background: var(--primaer); color: #fff; font-size: 15px; }
+  .legende { list-style: none; padding: 0; margin: 0; display: grid;
+             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 26px; }
+  .legende li { display: flex; gap: 14px; align-items: flex-start; color: var(--text2); font-size: 15px; }
+  .legende svg { flex: none; width: 46px; height: 26px; margin-top: 1px; }
+  .technik { background: linear-gradient(135deg, #0b2540, #12658a); color: #d3e0ea; border-radius: var(--radius);
+             padding: 26px 30px; }
+  .technik h3.mt { color: #fff; margin-top: 0; }
+  .technik p { margin: 0; }
+  .beispiel { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+  .beispiel figure { margin: 0; background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius);
+                     overflow: hidden; box-shadow: var(--schatten); }
+  .beispiel figure img { display: block; width: 100%; height: auto; }
+  .beispiel figcaption { padding: 8px 14px; font-size: 13.5px; color: var(--text2); }
+  .fakten { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius); padding: 18px 22px;
+            box-shadow: var(--schatten); }
+  .fakten h4 { margin: 0 0 10px; color: var(--navy); font-size: 17px; }
+  .fakten dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0 0 14px; }
+  .fakten dt { color: var(--text2); }
+  .fakten dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; }
+  .fakten .ergebnis dd { color: var(--primaer); }
+  .fakten hr { border: 0; border-top: 1px solid var(--rand); margin: 8px 0; grid-column: 1 / -1; width: 100%; }
+  .fakten p { margin: 0; font-size: 14.5px; color: var(--text2); }
+  @media (max-width: 820px) { .beispiel { grid-template-columns: 1fr; } }
+
+  /* Bilder */
+  .bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .bilder figure { margin: 0; background: var(--flaeche); border: 1px solid var(--rand);
+                   border-radius: var(--radius); overflow: hidden; box-shadow: var(--schatten); }
+  .bilder img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e9eef3; }
+  .bilder figcaption { padding: 10px 14px; font-size: 14px; color: var(--text2); }
+
+  /* Downloads */
+  #download { background: var(--flaeche); border-top: 1px solid var(--rand); border-bottom: 1px solid var(--rand); }
+  .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+  .dl .karte { display: flex; flex-direction: column; position: relative; }
+  .dl .karte.empf { border: 2px solid var(--primaer); }
+  .abzeichen { position: absolute; top: -12px; left: 20px; background: var(--primaer); color: #fff;
+               font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: .03em; }
+  .dl ul { margin: 12px 0 18px; padding-left: 18px; color: var(--text2); font-size: 14.5px; }
+  .dl li { margin: 3px 0; }
+  .dl .groesse { font-size: 13.5px; color: var(--text2); margin-top: auto; padding-top: 6px; }
+  .dl .knopf { justify-content: center; margin-top: 10px; }
+  table.vergl { width: 100%; border-collapse: collapse; margin-top: 34px; font-size: 14.5px; background: var(--flaeche); }
+  table.vergl th, table.vergl td { border: 1px solid var(--rand); padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.vergl th { background: #eef3f7; color: var(--navy); }
+  .hinweis { margin-top: 26px; padding: 14px 18px; border-left: 4px solid var(--warn);
+             background: #fff8ec; border-radius: 6px; font-size: 14.5px; }
+
+  /* Schritte, FAQ */
+  ol.schritte { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.schritte li { counter-increment: s; background: var(--flaeche); border: 1px solid var(--rand);
+                   border-radius: var(--radius); padding: 14px 18px 14px 58px; position: relative; }
+  ol.schritte li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px;
+                           border-radius: 50%; background: var(--primaer); color: #fff; font-weight: 700;
+                           display: grid; place-items: center; font-size: 14px; }
+  details { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius);
+            padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details p { margin: 10px 0 0; color: var(--text2); }
+  .aend { background: var(--flaeche); border: 1px solid var(--rand); border-radius: var(--radius); padding: 18px 22px; }
+  .aend h3 { margin: 0 0 6px; color: var(--navy); }
+
+  footer { background: var(--navy); color: #9fb3c6; padding: 34px 0; font-size: 14px; }
+  footer .breite { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  footer img { height: 24px; }
+  footer a { color: #c9d6e2; }
+
+  /* Einstiegsanimation */
+  .einblenden { transition: opacity .9s cubic-bezier(.45,0,.55,1), transform .9s cubic-bezier(.45,0,.55,1); }
+  html.intro .einblenden { opacity: 0; transform: translateY(16px); }
+  html.intro header.top .einblenden { transform: translateY(-10px); }
+  html.intro .buehne .logo { animation: logoEin 0.7s cubic-bezier(.45,0,.55,1) both; }
+  @keyframes logoEin { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+  .verz1 { transition-delay: .00s; } .verz2 { transition-delay: .12s; } .verz3 { transition-delay: .24s; }
+  .verz4 { transition-delay: .36s; } .verz5 { transition-delay: .48s; } .verz6 { transition-delay: .60s; }
+
+  @media (max-width: 720px) {
+    header.top nav a { display: none; }
+    section { padding: 52px 0; }
+    .buehne { padding: 52px 0 60px; }
+    table.vergl { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="breite einblenden verz1">
+    <img src="assets/logo.svg" alt="POLCARDIS">
+    <nav>
+      <a href="#funktionen" data-t="nav_funktionen">Funktionen</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#installation" data-t="nav_install">Installation</a>
+      <a href="#fragen" data-t="nav_fragen">Fragen</a>
+      <div class="sprache" role="group" aria-label="Sprache">
+        <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="es">ES</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="buehne">
+  <div class="breite">
+    <img class="logo" src="assets/logo.svg" alt="POLCARDIS">
+    <p class="unter einblenden verz2">Polplan Generation &amp; Kinematic Analysis</p>
+    <p class="lead einblenden verz3" data-t="lead">Haupt- und Nebenpole ebener Stabtragwerke: System eingeben, Skizze prüfen und den reduzierten Polplan berechnen – einfach und übersichtlich.</p>
+    <span class="einblenden verz4" style="display:inline-block"><a class="knopf" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="cta">Kostenlos herunterladen</span></a>
+    &nbsp; <a class="knopf zweit" href="#funktionen" data-t="cta2">Mehr erfahren</a></span>
+    <div class="marke einblenden verz5"><span data-t="version">Version</span> <b id="v">–</b> · Windows 10/11 · <span id="datum"></span></div>
+  </div>
+</div>
+
+<section id="funktionen" class="einblenden verz6">
+  <div class="breite">
+    <h2 data-t="f_titel">Was kann POLCARDIS?</h2>
+    <p class="einl" data-t="f_einl">Für die Lehre und Übung in der Baustatik: das Programm ermittelt die kinematischen Ketten eines ebenen Stabwerks und zeichnet den reduzierten Polplan.</p>
+    <div class="raster">
+      <div class="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11M15 9v11"/></svg>
+        <h3 data-t="f1_t">Flexible Systemeingabe</h3><p data-t="f1_p">Knoten, Stäbe und Gelenke in übersichtlichen Tabellen – mit Einfügen aus Excel und Import von .ssy-Dateien anderer Programme.</p></div>
+      <div class="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="18" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M7 16.5 11 7.8M13 7.8l4 8.7M8 18h8"/></svg>
+        <h3 data-t="f2_t">Live-Systemskizze</h3><p data-t="f2_p">Auflager, Gelenke (M, Q, N) und Verdrehungen werden während der Eingabe gezeichnet; Fehler werden sofort markiert.</p></div>
+      <div class="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        <h3 data-t="f3_t">Reduzierter Polplan</h3><p data-t="f3_p">Hauptpole, Nebenpole und Pole im Unendlichen je kinematischer Gruppe – mit Verschiebungsfigur, Zoom und Koordinaten per Maus.</p></div>
+      <div class="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20" opacity=".45"/><path d="M2 12l11 7 9-7"/><circle cx="13" cy="19" r="1.4"/></svg>
+        <h3 data-t="f4_t">Einflusslinien</h3><p data-t="f4_p">Kraftgröße lösen, Polplan berechnen: Die Verschiebungsfigur liefert die Einflusslinie statisch bestimmter Systeme.</p></div>
+    </div>
+
+    <div class="mehr-knopf">
+      <button class="knopf zweit" id="mehrKnopf" aria-expanded="false" aria-controls="mehr">
+        <span data-t="mehr_auf">Mehr erfahren</span> <span class="pfeil">▾</span></button>
+    </div>
+
+    <div class="mehr" id="mehr"><div class="mehr-innen">
+
+      <h3 class="mt" data-t="m_ablauf_t">So arbeitet POLCARDIS</h3>
+      <div class="schritte3">
+        <div class="karte"><b class="nr">1</b><h3 data-t="m_s1_t">System eingeben</h3>
+          <p data-t="m_s1_p">Knoten mit Koordinaten und Auflagern, Stäbe zwischen den Knoten, Gelenke an den Stabenden oder im Stabinneren. Fehlende oder ungültige Werte werden sofort markiert.</p></div>
+        <div class="karte"><b class="nr">2</b><h3 data-t="m_s2_t">Skizze prüfen</h3>
+          <p data-t="m_s2_p">Die Systemskizze zeigt Auflager, Moment-, Querkraft- und Normalkraftgelenke sowie Verdrehungen maßstäblich – Eingabefehler fallen auf, bevor gerechnet wird.</p></div>
+        <div class="karte"><b class="nr">3</b><h3 data-t="m_s3_t">Polplan erhalten</h3>
+          <p data-t="m_s3_p">Ein Klick auf „Berechnen“: POLCARDIS bestimmt alle kinematischen Ketten und zeichnet den reduzierten Polplan.</p></div>
+      </div>
+
+      <h3 class="mt" data-t="m_lesen_t">Was der Polplan zeigt</h3>
+      <ul class="legende">
+        <li><svg viewBox="0 0 46 26"><path d="M3 20 23 6" stroke="#5aa9e6" stroke-width="3.5" stroke-linecap="round"/><path d="M23 6 43 20" stroke="#e8874f" stroke-width="3.5" stroke-linecap="round"/></svg><span data-t="m_l1">Gleiche Farbe = ein starrer Körper (kinematische Gruppe); jede Gruppe hat ihren Hauptpol.</span></li>
+        <li><svg viewBox="0 0 46 26"><rect x="16" y="6" width="14" height="14" fill="#0072bd" stroke="#071b2d" stroke-width="2"/></svg><span data-t="m_l2">Hauptpol: Drehpunkt einer Gruppe gegenüber dem Fundament.</span></li>
+        <li><svg viewBox="0 0 46 26"><path d="M23 5 31 20H15Z" fill="#fff" stroke="#cc00bf" stroke-width="2.2" stroke-linejoin="round"/></svg><span data-t="m_l3">Nebenpol: relativer Drehpunkt zwischen zwei Gruppen.</span></li>
+        <li><svg viewBox="0 0 46 26"><path d="M9 13H37" stroke="#cc00bf" stroke-width="2.2"/><path d="M5 13l8-5v10zM41 13l-8-5v10z" fill="#cc00bf"/></svg><span data-t="m_l4">Pol im Unendlichen: als Doppelpfeil mit seiner Richtung.</span></li>
+        <li><svg viewBox="0 0 46 26"><path d="M3 18 23 9 43 16" stroke="#d92626" stroke-width="2.6" stroke-dasharray="5 4" fill="none"/></svg><span data-t="m_l5">Verschiebungsfigur: zeigt die Bewegung des Mechanismus, mit dem Schieberegler stufenlos skalierbar.</span></li>
+        <li><svg viewBox="0 0 46 26"><path d="M17 4v16l4-4 3 7 3-1-3-7h6z" fill="#263441"/></svg><span data-t="m_l6">Mauszeiger auf Pol, Pfeil oder Knoten: Koordinaten, Richtungen und Verschiebungen. Zoom mit dem Mausrad, Verschieben durch Ziehen.</span></li>
+      </ul>
+
+      <div class="technik" style="margin-top:40px">
+        <h3 class="mt" data-t="m_tech_t">Was dahintersteckt</h3>
+        <p data-t="m_tech_p">POLCARDIS konstruiert die Pole nicht mit Polplan-Regeln, sondern berechnet sie: Aus dem Nullraum der Steifigkeitsmatrix ergibt sich die Bewegung des Mechanismus, daraus folgen alle Haupt- und Nebenpole – auch bei gedrehten Auflagern, Quer- und Normalkraftgelenken und Gelenken im Stabinneren. Stäbe, die sich gemeinsam bewegen, werden automatisch zu Gruppen zusammengefasst.</p>
+      </div>
+
+      <h3 class="mt" data-t="m_bsp_t">Beispiel: Bogenbrücke (statisch bestimmt)</h3>
+      <div class="beispiel">
+        <div style="display:grid;gap:14px">
+          <figure><img src="screenshots/bruecke_skizze.png" alt="" onerror="this.closest('figure').style.display='none'"><figcaption data-t="m_bsp_b1">Systemskizze</figcaption></figure>
+          <figure><img src="screenshots/bruecke_polplan.png" alt="" onerror="this.closest('figure').style.display='none'"><figcaption data-t="m_bsp_b2">Reduzierter Polplan mit Verschiebungsfigur</figcaption></figure>
+        </div>
+        <div class="fakten">
+          <h4 data-t="m_bsp_ein">Eingabe</h4>
+          <dl>
+            <dt data-t="m_knoten">Knoten</dt><dd>43</dd>
+            <dt data-t="m_staebe">Stäbe</dt><dd>62</dd>
+            <dt data-t="m_gelenke">Gelenke</dt><dd>65</dd>
+            <dt data-t="m_ndf">Freiheitsgrade</dt><dd>184</dd>
+          </dl>
+          <h4 data-t="m_bsp_erg">Ergebnis</h4>
+          <dl class="ergebnis">
+            <dt data-t="m_paare">geprüfte Stabpaare</dt><dd>1891</dd>
+            <dt data-t="m_gruppen">kinematische Gruppen</dt><dd>14</dd>
+            <dt data-t="m_hp">Hauptpole</dt><dd>14</dd>
+            <dt data-t="m_np">Nebenpole</dt><dd>91</dd>
+          </dl>
+          <p data-t="m_bsp_p">62 Stäbe, 1891 Stabpaare und 105 Pole: Von Hand ist dieses System kaum zu bewältigen – jede Gruppe und jeder Pol müsste über Polplan-Regeln konstruiert werden. POLCARDIS bestimmt alle 14 Gruppen mit ihren Haupt- und Nebenpolen und zeichnet die Verschiebungsfigur.</p>
+        </div>
+      </div>
+
+      <div class="mehr-knopf"><button class="knopf zweit" id="wenigerKnopf"><span data-t="mehr_zu">Weniger anzeigen</span> <span class="pfeil" style="transform:rotate(180deg)">▾</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="download" class="einblenden verz6">
+  <div class="breite">
+    <h2 data-t="d_titel">Download</h2>
+    <p class="einl" data-t="d_einl">Wählen Sie eine der drei Varianten. Für die Anwendung wird <b>kein MATLAB</b> und keine Lizenz benötigt.</p>
+    <div class="dl">
+      <div class="karte empf">
+        <span class="abzeichen" data-t="empf">EMPFOHLEN</span>
+        <h3 data-t="d1_t">Installer (Web)</h3>
+        <p data-t="d1_p">Kleine Datei. Während der Installation wird das kostenlose MATLAB Runtime automatisch mitinstalliert.</p>
+        <ul>
+          <li data-t="d1_l1">Für die meisten Nutzer</li>
+          <li data-t="d1_l2">Internet während der Installation nötig</li>
+          <li data-t="d1_l3">Updates später nur wenige MB</li>
+        </ul>
+        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_web" data-t="klein">einige MB (+ Runtime beim ersten Mal)</span></div>
+        <a class="knopf" id="k_web" href="#"><span data-t="laden">Herunterladen</span></a>
+      </div>
+      <div class="karte">
+        <h3 data-t="d2_t">Installer (Offline)</h3>
+        <p data-t="d2_p">Komplettpaket: das MATLAB Runtime ist bereits enthalten. Keine Internetverbindung während der Installation nötig.</p>
+        <ul>
+          <li data-t="d2_l1">Für Rechner ohne oder mit eingeschränktem Internet</li>
+          <li data-t="d2_l2">Zum Weitergeben per USB-Stick</li>
+          <li data-t="d2_l3">Große Datei</li>
+        </ul>
+        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_offline">≈ 1 GB</span></div>
+        <a class="knopf zweit" id="k_offline" href="#"><span data-t="laden">Herunterladen</span></a>
+      </div>
+      <div class="karte">
+        <h3 data-t="d3_t">Paket für MATLAB</h3>
+        <p data-t="d3_p">Für Nutzer mit eigener MATLAB-Installation: wird in MATLAB installiert und mit dem Befehl <code>polcardis</code> gestartet.</p>
+        <ul>
+          <li data-t="d3_l1">Benötigt MATLAB <span class="mver">R2026b</span> mit Lizenz</li>
+          <li data-t="d3_l2">Kein Runtime, sehr kleiner Download</li>
+          <li data-t="d3_l3">Doppelklick auf die Datei bei geöffnetem MATLAB</li>
+        </ul>
+        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_matlab">≈ 1–2 MB</span></div>
+        <a class="knopf zweit" id="k_matlab" href="#"><span data-t="laden">Herunterladen</span></a>
+      </div>
+    </div>
+
+    <table class="vergl">
+      <thead><tr><th></th><th data-t="d1_t">Installer (Web)</th><th data-t="d2_t">Installer (Offline)</th><th data-t="d3_t">Paket für MATLAB</th></tr></thead>
+      <tbody>
+        <tr><th data-t="v_mat">MATLAB nötig?</th><td data-t="nein">Nein</td><td data-t="nein">Nein</td><td data-t="v_ja_mat">Ja (R2026b)</td></tr>
+        <tr><th data-t="v_net">Internet bei der Installation</th><td data-t="ja">Ja</td><td data-t="nein">Nein</td><td data-t="nein">Nein</td></tr>
+        <tr><th data-t="v_dl">Download</th><td data-t="v_dl_web">klein, Runtime wird automatisch geladen</td><td data-t="v_dl_off">groß (≈ 1 GB)</td><td data-t="v_dl_mat">sehr klein</td></tr>
+        <tr><th data-t="v_upd">Spätere Updates</th><td data-t="v_upd_klein">wenige MB</td><td data-t="v_upd_gross">wieder komplett</td><td data-t="v_upd_klein">wenige MB</td></tr>
+        <tr><th data-t="v_start">Programmstart</th><td data-t="v_start_app">Startmenü / Desktop</td><td data-t="v_start_app">Startmenü / Desktop</td><td data-t="v_start_mat">in MATLAB: polcardis</td></tr>
+      </tbody>
+    </table>
+
+    <div class="hinweis" data-t="smart"><b>Hinweis zu Windows:</b> Beim ersten Start des Installers kann Windows SmartScreen „Der Computer wurde durch Windows geschützt“ anzeigen, weil der Installer noch nicht digital signiert ist. Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</div>
+  </div>
+</section>
+
+<section id="installation" class="einblenden verz6">
+  <div class="breite">
+    <h2 data-t="i_titel">Installation</h2>
+    <ol class="schritte">
+      <li data-t="i1">Installer herunterladen (Web oder Offline) und doppelklicken.</li>
+      <li data-t="i2">Installationsordner bestätigen und auf „Weiter“ klicken. Beim Web-Installer wird das MATLAB Runtime beim ersten Mal automatisch heruntergeladen.</li>
+      <li data-t="i3">POLCARDIS über das Startmenü oder das Desktopsymbol öffnen. Der erste Start dauert etwas länger.</li>
+    </ol>
+    <div class="aend" style="margin-top:26px">
+      <h3><span data-t="neu_in">Neu in Version</span> <span class="vnum">–</span></h3>
+      <ul id="aend"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="fragen" class="einblenden verz6" style="padding-top:0">
+  <div class="breite">
+    <h2 data-t="q_titel">Häufige Fragen</h2>
+    <details><summary data-t="q1">Brauche ich MATLAB?</summary><p data-t="a1">Nein. Die Installer enthalten bzw. laden das kostenlose MATLAB Runtime von MathWorks; eine MATLAB-Lizenz ist nicht nötig. Nur das „Paket für MATLAB“ setzt eine eigene MATLAB-Installation voraus.</p></details>
+    <details><summary data-t="q2">Was ist das MATLAB Runtime?</summary><p data-t="a2">Eine kostenlose Laufzeitumgebung von MathWorks, mit der Programme aus MATLAB ohne MATLAB laufen – ähnlich wie Java oder .NET. Sie wird einmal installiert und von späteren Versionen weiterverwendet.</p></details>
+    <details><summary data-t="q3">Wie bekomme ich neue Versionen?</summary><p data-t="a3">POLCARDIS prüft beim Start, ob eine neue Version erschienen ist, und bietet den Weg zu dieser Seite an. Den neuen Installer einfach über die vorhandene Version installieren; Ihre Systemdateien (.mat, .ssy) bleiben erhalten.</p></details>
+    <details><summary data-t="q4">Kostet POLCARDIS etwas?</summary><p data-t="a4">Nein, der Download ist kostenlos.</p></details>
+    <details><summary data-t="q5">Wie deinstalliere ich POLCARDIS?</summary><p data-t="a5">Über Windows-Einstellungen › Apps › Installierte Apps › POLCARDIS › Deinstallieren.</p></details>
+  </div>
+</section>
+
+<footer class="einblenden verz6">
+  <div class="breite">
+    <img src="assets/logo.svg" alt="POLCARDIS">
+    <span>POLCARDIS <span class="vnum">–</span> · <a id="alle" href="#" data-t="alle">Alle Versionen</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const T = {
+  de: {},   // Deutsch = Text im HTML
+  en: {
+    nav_funktionen:'Features', nav_download:'Download', nav_install:'Installation', nav_fragen:'FAQ',
+    lead:'Main and secondary poles of plane frame structures: enter the system, check the sketch and compute the reduced pole plan – simple and clear.',
+    cta:'Download for free', cta2:'Learn more', version:'Version',
+    f_titel:'What does POLCARDIS do?',
+    f_einl:'For teaching and practice in structural analysis: the program determines the kinematic chains of a plane frame and draws the reduced pole plan.',
+    f1_t:'Flexible input', f1_p:'Nodes, members and hinges in clear tables – with paste from Excel and import of .ssy files from other programs.',
+    f2_t:'Live system sketch', f2_p:'Supports, hinges (M, Q, N) and rotations are drawn while you type; errors are highlighted immediately.',
+    f3_t:'Reduced pole plan', f3_p:'Main poles, secondary poles and poles at infinity per kinematic group – with displaced shape, zoom and coordinates on hover.',
+    f4_t:'Influence lines', f4_p:'Release the force quantity, compute the pole plan: the displaced shape gives the influence line of statically determinate systems.',
+    d_titel:'Download', d_einl:'Choose one of the three options. The application needs <b>no MATLAB</b> and no license.',
+    empf:'RECOMMENDED', d1_t:'Installer (Web)', d1_p:'Small file. The free MATLAB Runtime is installed automatically during setup.',
+    d1_l1:'For most users', d1_l2:'Internet needed during installation', d1_l3:'Later updates only a few MB',
+    groesse:'Size', klein:'a few MB (+ Runtime the first time)', laden:'Download',
+    d2_t:'Installer (Offline)', d2_p:'Complete package: the MATLAB Runtime is already included. No internet connection needed during installation.',
+    d2_l1:'For computers without or with restricted internet', d2_l2:'To share via USB stick', d2_l3:'Large file',
+    d3_t:'Package for MATLAB', d3_p:'For users with their own MATLAB: installs into MATLAB and starts with the command <code>polcardis</code>.',
+    d3_l1:'Requires MATLAB <span class="mver">R2026b</span> with license', d3_l2:'No Runtime, very small download', d3_l3:'Double-click the file with MATLAB open',
+    v_mat:'MATLAB required?', nein:'No', ja:'Yes', v_ja_mat:'Yes (R2026b)', v_net:'Internet during installation',
+    v_dl:'Download', v_dl_web:'small, Runtime downloaded automatically', v_dl_off:'large (≈ 1 GB)', v_dl_mat:'very small',
+    v_upd:'Later updates', v_upd_klein:'a few MB', v_upd_gross:'complete again', v_start:'Starting the program',
+    v_start_app:'Start menu / desktop', v_start_mat:'in MATLAB: polcardis',
+    smart:'<b>Note on Windows:</b> when you run the installer for the first time, Windows SmartScreen may show “Windows protected your PC”, because the installer is not yet digitally signed. Click <b>“More info”</b> and then <b>“Run anyway”</b>.',
+    i_titel:'Installation', i1:'Download the installer (Web or Offline) and double-click it.',
+    i2:'Confirm the installation folder and click “Next”. The web installer downloads the MATLAB Runtime automatically the first time.',
+    i3:'Open POLCARDIS from the Start menu or the desktop icon. The first start takes a little longer.',
+    neu_in:'New in version', q_titel:'Frequently asked questions',
+    q1:'Do I need MATLAB?', a1:'No. The installers include or download the free MATLAB Runtime from MathWorks; no MATLAB license is needed. Only the “Package for MATLAB” requires your own MATLAB installation.',
+    q2:'What is the MATLAB Runtime?', a2:'A free runtime from MathWorks that lets programs made with MATLAB run without MATLAB – similar to Java or .NET. It is installed once and reused by later versions.',
+    q3:'How do I get new versions?', a3:'POLCARDIS checks at startup whether a new version has been released and offers to open this page. Simply install the new installer over the existing version; your system files (.mat, .ssy) are kept.',
+    q4:'Does POLCARDIS cost anything?', a4:'No, the download is free.',
+    q5:'How do I uninstall POLCARDIS?', a5:'Windows Settings › Apps › Installed apps › POLCARDIS › Uninstall.',
+    mehr_auf:'Learn more', mehr_zu:'Show less',
+    m_ablauf_t:'How POLCARDIS works',
+    m_s1_t:'Enter the system', m_s1_p:'Nodes with coordinates and supports, members between nodes, hinges at member ends or inside a member. Missing or invalid values are highlighted immediately.',
+    m_s2_t:'Check the sketch', m_s2_p:'The system sketch shows supports, moment, shear and normal-force hinges and rotations to scale – input errors stand out before computing.',
+    m_s3_t:'Get the pole plan', m_s3_p:'One click on “Berechnen”: POLCARDIS determines all kinematic chains and draws the reduced pole plan.',
+    m_lesen_t:'What the pole plan shows',
+    m_l1:'Same color = one rigid body (kinematic group); each group has its main pole.',
+    m_l2:'Main pole: center of rotation of a group relative to the ground.',
+    m_l3:'Secondary pole: relative center of rotation between two groups.',
+    m_l4:'Pole at infinity: shown as a double arrow with its direction.',
+    m_l5:'Displaced shape: shows the motion of the mechanism, continuously scalable with the slider.',
+    m_l6:'Hover a pole, arrow or node: coordinates, directions and displacements. Zoom with the mouse wheel, pan by dragging.',
+    m_tech_t:'What is behind it',
+    m_tech_p:'POLCARDIS does not construct the poles with pole-plan rules – it computes them: the null space of the stiffness matrix gives the motion of the mechanism, from which all main and secondary poles follow – also with rotated supports, shear and normal-force hinges and hinges inside members. Members that move together are grouped automatically.',
+    m_bsp_t:'Example: arch bridge (statically determinate)', m_bsp_b1:'System sketch', m_bsp_b2:'Reduced pole plan with displaced shape',
+    m_bsp_ein:'Input', m_knoten:'Nodes', m_staebe:'Members', m_gelenke:'Hinges', m_ndf:'Degrees of freedom',
+    m_bsp_erg:'Result', m_paare:'member pairs checked', m_gruppen:'kinematic groups', m_hp:'main poles', m_np:'secondary poles',
+    m_bsp_p:'62 members, 1891 member pairs and 105 poles: by hand this system is hardly manageable – every group and every pole would have to be constructed with pole-plan rules. POLCARDIS determines all 14 groups with their main and secondary poles and draws the displaced shape.',
+    alle:'All versions'
+  },
+  es: {
+    nav_funktionen:'Funciones', nav_download:'Descarga', nav_install:'Instalación', nav_fragen:'Preguntas',
+    lead:'Polos principales y secundarios de estructuras planas de barras: introduce el sistema, revisa el croquis y calcula el Polplan reducido – de forma sencilla y clara.',
+    cta:'Descargar gratis', cta2:'Saber más', version:'Versión',
+    f_titel:'¿Qué hace POLCARDIS?',
+    f_einl:'Para la enseñanza y la práctica en estática estructural: el programa determina las cadenas cinemáticas de una estructura plana de barras y dibuja el Polplan reducido.',
+    f1_t:'Entrada flexible', f1_p:'Nudos, barras y articulaciones en tablas claras – con pegado desde Excel e importación de archivos .ssy de otros programas.',
+    f2_t:'Croquis en vivo', f2_p:'Apoyos, articulaciones (M, Q, N) y giros se dibujan mientras escribes; los errores se marcan al instante.',
+    f3_t:'Polplan reducido', f3_p:'Polos principales, secundarios y en el infinito por grupo cinemático – con la deformada, zoom y coordenadas al pasar el ratón.',
+    f4_t:'Líneas de influencia', f4_p:'Libera la magnitud de fuerza y calcula el Polplan: la deformada da la línea de influencia de sistemas isostáticos.',
+    d_titel:'Descarga', d_einl:'Elige una de las tres opciones. La aplicación <b>no necesita MATLAB</b> ni licencia.',
+    empf:'RECOMENDADO', d1_t:'Instalador (Web)', d1_p:'Archivo pequeño. Durante la instalación se instala automáticamente el MATLAB Runtime gratuito.',
+    d1_l1:'Para la mayoría de usuarios', d1_l2:'Necesita internet durante la instalación', d1_l3:'Las actualizaciones luego pesan pocos MB',
+    groesse:'Tamaño', klein:'pocos MB (+ Runtime la primera vez)', laden:'Descargar',
+    d2_t:'Instalador (Offline)', d2_p:'Paquete completo: el MATLAB Runtime ya va incluido. No necesita internet durante la instalación.',
+    d2_l1:'Para equipos sin internet o con red restringida', d2_l2:'Para compartir por USB', d2_l3:'Archivo grande',
+    d3_t:'Paquete para MATLAB', d3_p:'Para quien ya tiene MATLAB: se instala en MATLAB y se inicia con el comando <code>polcardis</code>.',
+    d3_l1:'Requiere MATLAB <span class="mver">R2026b</span> con licencia', d3_l2:'Sin Runtime, descarga muy pequeña', d3_l3:'Doble clic en el archivo con MATLAB abierto',
+    v_mat:'¿Necesita MATLAB?', nein:'No', ja:'Sí', v_ja_mat:'Sí (R2026b)', v_net:'Internet durante la instalación',
+    v_dl:'Descarga', v_dl_web:'pequeña, el Runtime se descarga solo', v_dl_off:'grande (≈ 1 GB)', v_dl_mat:'muy pequeña',
+    v_upd:'Actualizaciones', v_upd_klein:'pocos MB', v_upd_gross:'otra vez completo', v_start:'Inicio del programa',
+    v_start_app:'Menú Inicio / escritorio', v_start_mat:'en MATLAB: polcardis',
+    smart:'<b>Nota sobre Windows:</b> la primera vez que ejecutes el instalador, Windows SmartScreen puede mostrar «Windows protegió su PC», porque el instalador aún no tiene firma digital. Haz clic en <b>«Más información»</b> y luego en <b>«Ejecutar de todas formas»</b>.',
+    i_titel:'Instalación', i1:'Descarga el instalador (Web u Offline) y haz doble clic.',
+    i2:'Confirma la carpeta de instalación y pulsa «Siguiente». El instalador Web descarga el MATLAB Runtime automáticamente la primera vez.',
+    i3:'Abre POLCARDIS desde el menú Inicio o el icono del escritorio. El primer inicio tarda un poco más.',
+    neu_in:'Novedades de la versión', q_titel:'Preguntas frecuentes',
+    q1:'¿Necesito MATLAB?', a1:'No. Los instaladores incluyen o descargan el MATLAB Runtime gratuito de MathWorks; no hace falta licencia de MATLAB. Solo el «Paquete para MATLAB» requiere tener MATLAB instalado.',
+    q2:'¿Qué es el MATLAB Runtime?', a2:'Un entorno de ejecución gratuito de MathWorks que permite usar programas hechos con MATLAB sin MATLAB – parecido a Java o .NET. Se instala una vez y lo reutilizan las versiones posteriores.',
+    q3:'¿Cómo obtengo nuevas versiones?', a3:'POLCARDIS comprueba al iniciarse si hay una versión nueva y ofrece abrir esta página. Basta con instalar el nuevo instalador sobre la versión existente; tus archivos (.mat, .ssy) se conservan.',
+    q4:'¿POLCARDIS cuesta algo?', a4:'No, la descarga es gratuita.',
+    q5:'¿Cómo desinstalo POLCARDIS?', a5:'Configuración de Windows › Aplicaciones › Aplicaciones instaladas › POLCARDIS › Desinstalar.',
+    mehr_auf:'Saber más', mehr_zu:'Mostrar menos',
+    m_ablauf_t:'Así funciona POLCARDIS',
+    m_s1_t:'Introducir el sistema', m_s1_p:'Nudos con coordenadas y apoyos, barras entre nudos, articulaciones en los extremos o en el interior de una barra. Los valores que faltan o no son válidos se marcan al instante.',
+    m_s2_t:'Revisar el croquis', m_s2_p:'El croquis muestra a escala apoyos, articulaciones de momento, cortante y axil y los giros – los errores de entrada se ven antes de calcular.',
+    m_s3_t:'Obtener el Polplan', m_s3_p:'Un clic en «Berechnen»: POLCARDIS determina todas las cadenas cinemáticas y dibuja el Polplan reducido.',
+    m_lesen_t:'Qué muestra el Polplan',
+    m_l1:'Mismo color = un cuerpo rígido (grupo cinemático); cada grupo tiene su polo principal.',
+    m_l2:'Polo principal: centro de giro de un grupo respecto al terreno.',
+    m_l3:'Polo secundario: centro de giro relativo entre dos grupos.',
+    m_l4:'Polo en el infinito: como flecha doble con su dirección.',
+    m_l5:'Deformada: muestra el movimiento del mecanismo, escalable sin saltos con el slider.',
+    m_l6:'Ratón sobre un polo, flecha o nudo: coordenadas, direcciones y desplazamientos. Zoom con la rueda, desplazar arrastrando.',
+    m_tech_t:'Qué hay detrás',
+    m_tech_p:'POLCARDIS no construye los polos con las reglas del Polplan, los calcula: el espacio nulo de la matriz de rigidez da el movimiento del mecanismo y de él salen todos los polos principales y secundarios – también con apoyos girados, articulaciones de cortante y axil y articulaciones dentro de una barra. Las barras que se mueven juntas se agrupan automáticamente.',
+    m_bsp_t:'Ejemplo: puente en arco (isostático)', m_bsp_b1:'Croquis del sistema', m_bsp_b2:'Polplan reducido con la deformada',
+    m_bsp_ein:'Entrada', m_knoten:'Nudos', m_staebe:'Barras', m_gelenke:'Articulaciones', m_ndf:'Grados de libertad',
+    m_bsp_erg:'Resultado', m_paare:'pares de barras analizados', m_gruppen:'grupos cinemáticos', m_hp:'polos principales', m_np:'polos secundarios',
+    m_bsp_p:'62 barras, 1891 pares de barras y 105 polos: a mano este sistema es prácticamente inabarcable – cada grupo y cada polo habría que construirlo con las reglas del Polplan. POLCARDIS determina los 14 grupos con sus polos principales y secundarios y dibuja la deformada.',
+    alle:'Todas las versiones'
+  }
+};
+// deutschen Ausgangstext merken
+document.querySelectorAll('[data-t]').forEach(e => { T.de[e.dataset.t] = e.innerHTML; });
+
+let info = null, sprache = 'de';
+function setzeSprache(l) {
+  sprache = T[l] ? l : 'de';
+  document.documentElement.lang = sprache;
+  document.querySelectorAll('[data-t]').forEach(e => {
+    const s = T[sprache][e.dataset.t];
+    if (s !== undefined) e.innerHTML = s;
+  });
+  document.querySelectorAll('.sprache button').forEach(b => b.classList.toggle('an', b.dataset.l === sprache));
+  try { localStorage.setItem('polcardis_sprache', sprache); } catch (e) {}
+  if (info) daten();
+}
+document.querySelectorAll('.sprache button').forEach(b => b.addEventListener('click', () => setzeSprache(b.dataset.l)));
+
+function daten() {
+  const repo = info.repo || 'https://github.com/polcardis/polcardis.github.io';
+  document.getElementById('v').textContent = info.version;
+  document.querySelectorAll('.vnum').forEach(e => e.textContent = info.version);
+  document.getElementById('datum').textContent = info.datum || '';
+  document.querySelectorAll('.mver').forEach(e => e.textContent = info.matlab || 'R2026b');
+  for (const k of ['web', 'offline', 'matlab']) {
+    const d = info.dateien && info.dateien[k];
+    if (!d) continue;
+    document.getElementById('k_' + k).href = repo + '/releases/latest/download/' + d.name;
+    if (d.mb) document.getElementById('g_' + k).textContent =
+      (d.mb >= 1000 ? (d.mb / 1024).toFixed(1).replace('.', sprache === 'en' ? '.' : ',') + ' GB'
+       : (d.mb < 10 ? d.mb.toFixed(1).replace('.', sprache === 'en' ? '.' : ',') : Math.round(d.mb)) + ' MB');
+  }
+  document.getElementById('alle').href = repo + '/releases';
+  const ul = document.getElementById('aend');
+  ul.innerHTML = '';
+  ((info.aenderungen || {})[sprache] || []).forEach(t => {
+    const li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
+  });
+}
+
+let start = 'de';
+try { start = localStorage.getItem('polcardis_sprache') || ''; } catch (e) {}
+if (!start) {
+  const n = (navigator.language || 'de').slice(0, 2);
+  start = T[n] ? n : 'de';
+}
+setzeSprache(start);
+// "Mehr erfahren" auf- und zuklappen
+function mehrUmschalten(auf) {
+  const m = document.getElementById('mehr'), k = document.getElementById('mehrKnopf');
+  m.classList.toggle('offen', auf);
+  k.setAttribute('aria-expanded', auf ? 'true' : 'false');
+  k.style.display = auf ? 'none' : '';
+  if (!auf) document.getElementById('funktionen').scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('mehrKnopf').addEventListener('click', () => mehrUmschalten(true));
+document.getElementById('wenigerKnopf').addEventListener('click', () => mehrUmschalten(false));
+
+function introEnde() {
+  document.documentElement.classList.remove('intro');
+  ['click', 'keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, introEnde));
+}
+if (document.documentElement.classList.contains('intro')) {
+  setTimeout(introEnde, 1000);
+  ['click', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, introEnde, { passive: true }));
+}
+fetch('version.json', { cache: 'no-store' }).then(r => r.json()).then(d => { info = d; daten(); }).catch(() => {});
+</script>
+</body>
+</html>
