@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "datum": "2026-12-13",
+  "version": "2.1.0",
+  "datum": "2026-12-14",
   "repo": "https://github.com/polcardis/polcardis.github.io",
   "dateien": {
     "setup": {
@@ -10,25 +10,25 @@
   },
   "aenderungen": {
     "de": [
-      "Komplett neu entwickelt: kein MATLAB Runtime mehr, Download 40 MB statt 1 GB, schneller Start",
-      "Eingabe und Polplan in einem Fenster (Reiter), Polplan als Bild speichern oder kopieren",
-      "Deutlich schnellere Berechnung, auch bei großen Systemen",
-      "Korrekte Einordnung großer Fachwerke mit vielen Gelenken",
-      "Der Installer entfernt auf Wunsch die alte Version 1.x"
+      "Bei mehreren Bewegungsmöglichkeiten: ein Polplan je kinematischer Kette, ruhende Stäbe grau, gedachte Zusatzlager gestrichelt",
+      "Freie Knotendrehungen zählen nicht mehr als Verschieblichkeit",
+      "Einordnung nur noch statisch über- bzw. unterbestimmt, mit verständlicher Begründung",
+      "Neuer Knopf „Auto“: nach Zoomen oder Verschieben bleibt die Ansicht stehen",
+      "Ergebnis unabhängig von der Einheit (mm, m, km); zuverlässiger bei großen Systemen"
     ],
     "en": [
-      "Completely redeveloped: no MATLAB Runtime anymore, 40 MB download instead of 1 GB, fast start",
-      "Input and pole plan in one window (tabs); save or copy the pole plan as an image",
-      "Much faster calculation, also for large systems",
-      "Correct classification of large trusses with many hinges",
-      "The installer removes the old version 1.x if you wish"
+      "With several possible motions: one pole plan per kinematic chain, resting bars in grey, imaginary extra supports dashed",
+      "Free node rotations no longer count as mobility",
+      "Classification only as statically over- or underdetermined, with a clear explanation",
+      "New “Auto” button: after zooming or panning, the view stays where you left it",
+      "Result independent of the unit (mm, m, km); more reliable for large systems"
     ],
     "es": [
-      "Desarrollado de nuevo: sin MATLAB Runtime, descarga de 40 MB en vez de 1 GB, inicio rápido",
-      "Entrada y Polplan en una sola ventana (pestañas); guardar o copiar el Polplan como imagen",
-      "Cálculo mucho más rápido, también en sistemas grandes",
-      "Clasificación correcta de celosías grandes con muchas articulaciones",
-      "El instalador quita, si quieres, la versión antigua 1.x"
+      "Con varios movimientos posibles: un Polplan por cadena cinemática, barras en reposo en gris, apoyos imaginarios discontinuos",
+      "Los giros libres de nudos ya no cuentan como movilidad",
+      "Clasificación solo como estáticamente sobre- o infradeterminado, con una explicación clara",
+      "Nuevo botón «Auto»: después de hacer zoom o mover la vista, la vista se queda donde la dejaste",
+      "Resultado independiente de la unidad (mm, m, km); más fiable en sistemas grandes"
     ]
   }
 }
