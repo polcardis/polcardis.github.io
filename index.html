@@ -131,6 +131,7 @@
   .dl li { margin: 3px 0; }
   .dl .groesse { font-size: 13.5px; color: var(--text2); margin-top: auto; padding-top: 6px; }
   .dl .knopf { justify-content: center; margin-top: 10px; }
+  .dl.einzeln { grid-template-columns: minmax(0, 480px); justify-content: center; }
   table.vergl { width: 100%; border-collapse: collapse; margin-top: 34px; font-size: 14.5px; background: var(--flaeche); }
   table.vergl th, table.vergl td { border: 1px solid var(--rand); padding: 10px 12px; text-align: left; vertical-align: top; }
   table.vergl th { background: #eef3f7; color: var(--navy); }
@@ -281,54 +282,21 @@
 <section id="download" class="einblenden verz6">
   <div class="breite">
     <h2 data-t="d_titel">Download</h2>
-    <p class="einl" data-t="d_einl">Wählen Sie eine der drei Varianten. Für die Anwendung wird <b>kein MATLAB</b> und keine Lizenz benötigt.</p>
-    <div class="dl">
+    <p class="einl" data-t="d_einl">Ein Installer für Windows 10 und 11 (64 Bit). Es wird <b>kein MATLAB</b>, keine Lizenz und keine Zusatzsoftware benötigt.</p>
+    <div class="dl einzeln">
       <div class="karte empf">
-        <span class="abzeichen" data-t="empf">EMPFOHLEN</span>
-        <h3 data-t="d1_t">Installer (Web)</h3>
-        <p data-t="d1_p">Kleine Datei. Während der Installation wird das kostenlose MATLAB Runtime automatisch mitinstalliert.</p>
+        <span class="abzeichen" data-t="empf">NEUE VERSION 2</span>
+        <h3 data-t="d1_t">POLCARDIS für Windows</h3>
+        <p data-t="d1_p">Vollständig neu entwickelt: kleiner Download, schneller Start, Eingabe und Polplan in einem Fenster.</p>
         <ul>
-          <li data-t="d1_l1">Für die meisten Nutzer</li>
-          <li data-t="d1_l2">Internet während der Installation nötig</li>
-          <li data-t="d1_l3">Updates später nur wenige MB</li>
+          <li data-t="d1_l1">Windows 10 / 11, 64 Bit</li>
+          <li data-t="d1_l2">Kein MATLAB und kein MATLAB Runtime nötig</li>
+          <li data-t="d1_l3">Entfernt auf Wunsch die alte Version 1.x</li>
         </ul>
-        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_web" data-t="klein">einige MB (+ Runtime beim ersten Mal)</span></div>
-        <a class="knopf" id="k_web" href="#"><span data-t="laden">Herunterladen</span></a>
-      </div>
-      <div class="karte">
-        <h3 data-t="d2_t">Installer (Offline)</h3>
-        <p data-t="d2_p">Komplettpaket: das MATLAB Runtime ist bereits enthalten. Keine Internetverbindung während der Installation nötig.</p>
-        <ul>
-          <li data-t="d2_l1">Für Rechner ohne oder mit eingeschränktem Internet</li>
-          <li data-t="d2_l2">Zum Weitergeben per USB-Stick</li>
-          <li data-t="d2_l3">Große Datei</li>
-        </ul>
-        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_offline">≈ 1 GB</span></div>
-        <a class="knopf zweit" id="k_offline" href="#"><span data-t="laden">Herunterladen</span></a>
-      </div>
-      <div class="karte">
-        <h3 data-t="d3_t">Paket für MATLAB</h3>
-        <p data-t="d3_p">Für Nutzer mit eigener MATLAB-Installation: wird in MATLAB installiert und mit dem Befehl <code>polcardis</code> gestartet.</p>
-        <ul>
-          <li data-t="d3_l1">Benötigt MATLAB <span class="mver">R2026b</span> mit Lizenz</li>
-          <li data-t="d3_l2">Kein Runtime, sehr kleiner Download</li>
-          <li data-t="d3_l3">Doppelklick auf die Datei bei geöffnetem MATLAB</li>
-        </ul>
-        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_matlab">≈ 1–2 MB</span></div>
-        <a class="knopf zweit" id="k_matlab" href="#"><span data-t="laden">Herunterladen</span></a>
+        <div class="groesse"><span data-t="groesse">Größe</span>: <span id="g_setup">–</span></div>
+        <a class="knopf" id="k_setup" href="#"><span data-t="laden">Herunterladen</span></a>
       </div>
     </div>
-
-    <table class="vergl">
-      <thead><tr><th></th><th data-t="d1_t">Installer (Web)</th><th data-t="d2_t">Installer (Offline)</th><th data-t="d3_t">Paket für MATLAB</th></tr></thead>
-      <tbody>
-        <tr><th data-t="v_mat">MATLAB nötig?</th><td data-t="nein">Nein</td><td data-t="nein">Nein</td><td data-t="v_ja_mat">Ja (R2026b)</td></tr>
-        <tr><th data-t="v_net">Internet bei der Installation</th><td data-t="ja">Ja</td><td data-t="nein">Nein</td><td data-t="nein">Nein</td></tr>
-        <tr><th data-t="v_dl">Download</th><td data-t="v_dl_web">klein, Runtime wird automatisch geladen</td><td data-t="v_dl_off">groß (≈ 1 GB)</td><td data-t="v_dl_mat">sehr klein</td></tr>
-        <tr><th data-t="v_upd">Spätere Updates</th><td data-t="v_upd_klein">wenige MB</td><td data-t="v_upd_gross">wieder komplett</td><td data-t="v_upd_klein">wenige MB</td></tr>
-        <tr><th data-t="v_start">Programmstart</th><td data-t="v_start_app">Startmenü / Desktop</td><td data-t="v_start_app">Startmenü / Desktop</td><td data-t="v_start_mat">in MATLAB: polcardis</td></tr>
-      </tbody>
-    </table>
 
     <div class="hinweis" data-t="smart"><b>Hinweis zu Windows:</b> Beim ersten Start des Installers kann Windows SmartScreen „Der Computer wurde durch Windows geschützt“ anzeigen, weil der Installer noch nicht digital signiert ist. Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</div>
   </div>
@@ -338,9 +306,9 @@
   <div class="breite">
     <h2 data-t="i_titel">Installation</h2>
     <ol class="schritte">
-      <li data-t="i1">Installer herunterladen (Web oder Offline) und doppelklicken.</li>
-      <li data-t="i2">Installationsordner bestätigen und auf „Weiter“ klicken. Beim Web-Installer wird das MATLAB Runtime beim ersten Mal automatisch heruntergeladen.</li>
-      <li data-t="i3">POLCARDIS über das Startmenü oder das Desktopsymbol öffnen. Der erste Start dauert etwas länger.</li>
+      <li data-t="i1">Installer herunterladen und doppelklicken.</li>
+      <li data-t="i2">Installationsordner bestätigen und auf „Weiter“ klicken. Ist noch die alte Version 1.x installiert, bietet der Installer an, sie zu entfernen.</li>
+      <li data-t="i3">POLCARDIS über das Startmenü oder das Desktopsymbol öffnen.</li>
     </ol>
     <div class="aend" style="margin-top:26px">
       <h3><span data-t="neu_in">Neu in Version</span> <span class="vnum">–</span></h3>
@@ -352,8 +320,8 @@
 <section id="fragen" class="einblenden verz6" style="padding-top:0">
   <div class="breite">
     <h2 data-t="q_titel">Häufige Fragen</h2>
-    <details><summary data-t="q1">Brauche ich MATLAB?</summary><p data-t="a1">Nein. Die Installer enthalten bzw. laden das kostenlose MATLAB Runtime von MathWorks; eine MATLAB-Lizenz ist nicht nötig. Nur das „Paket für MATLAB“ setzt eine eigene MATLAB-Installation voraus.</p></details>
-    <details><summary data-t="q2">Was ist das MATLAB Runtime?</summary><p data-t="a2">Eine kostenlose Laufzeitumgebung von MathWorks, mit der Programme aus MATLAB ohne MATLAB laufen – ähnlich wie Java oder .NET. Sie wird einmal installiert und von späteren Versionen weiterverwendet.</p></details>
+    <details><summary data-t="q1">Brauche ich MATLAB?</summary><p data-t="a1">Nein. Ab Version 2 ist POLCARDIS ein eigenständiges Programm: weder MATLAB noch das MATLAB Runtime werden benötigt.</p></details>
+    <details><summary data-t="q2">Was passiert mit der Version 1.x?</summary><p data-t="a2">Der neue Installer erkennt die alte Version und bietet an, sie zu deinstallieren. Ihre Systemdateien (.mat, .ssy) bleiben erhalten und lassen sich weiter öffnen.</p></details>
     <details><summary data-t="q3">Wie bekomme ich neue Versionen?</summary><p data-t="a3">POLCARDIS prüft beim Start, ob eine neue Version erschienen ist, und bietet den Weg zu dieser Seite an. Den neuen Installer einfach über die vorhandene Version installieren; Ihre Systemdateien (.mat, .ssy) bleiben erhalten.</p></details>
     <details><summary data-t="q4">Kostet POLCARDIS etwas?</summary><p data-t="a4">Nein, der Download ist kostenlos.</p></details>
     <details><summary data-t="q5">Wie deinstalliere ich POLCARDIS?</summary><p data-t="a5">Über Windows-Einstellungen › Apps › Installierte Apps › POLCARDIS › Deinstallieren.</p></details>
@@ -363,7 +331,7 @@
 <footer class="einblenden verz6">
   <div class="breite">
     <img src="assets/logo.svg" alt="POLCARDIS">
-    <span>POLCARDIS <span class="vnum">–</span> · <a id="alle" href="#" data-t="alle">Alle Versionen</a></span>
+    <span>POLCARDIS <span class="vnum">–</span></span>
   </div>
 </footer>
 
@@ -381,25 +349,17 @@ const T = {
     f2_t:'Live system sketch', f2_p:'Supports, hinges (M, Q, N) and rotations are drawn while you type; errors are highlighted immediately.',
     f3_t:'Reduced pole plan', f3_p:'Main poles, secondary poles and poles at infinity per kinematic group – with displaced shape, zoom and coordinates on hover.',
     f4_t:'Influence lines', f4_p:'Release the force quantity, compute the pole plan: the displaced shape gives the influence line of statically determinate systems.',
-    d_titel:'Download', d_einl:'Choose one of the three options. The application needs <b>no MATLAB</b> and no license.',
-    empf:'RECOMMENDED', d1_t:'Installer (Web)', d1_p:'Small file. The free MATLAB Runtime is installed automatically during setup.',
-    d1_l1:'For most users', d1_l2:'Internet needed during installation', d1_l3:'Later updates only a few MB',
-    groesse:'Size', klein:'a few MB (+ Runtime the first time)', laden:'Download',
-    d2_t:'Installer (Offline)', d2_p:'Complete package: the MATLAB Runtime is already included. No internet connection needed during installation.',
-    d2_l1:'For computers without or with restricted internet', d2_l2:'To share via USB stick', d2_l3:'Large file',
-    d3_t:'Package for MATLAB', d3_p:'For users with their own MATLAB: installs into MATLAB and starts with the command <code>polcardis</code>.',
-    d3_l1:'Requires MATLAB <span class="mver">R2026b</span> with license', d3_l2:'No Runtime, very small download', d3_l3:'Double-click the file with MATLAB open',
-    v_mat:'MATLAB required?', nein:'No', ja:'Yes', v_ja_mat:'Yes (R2026b)', v_net:'Internet during installation',
-    v_dl:'Download', v_dl_web:'small, Runtime downloaded automatically', v_dl_off:'large (≈ 1 GB)', v_dl_mat:'very small',
-    v_upd:'Later updates', v_upd_klein:'a few MB', v_upd_gross:'complete again', v_start:'Starting the program',
-    v_start_app:'Start menu / desktop', v_start_mat:'in MATLAB: polcardis',
+    d_titel:'Download', d_einl:'One installer for Windows 10 and 11 (64-bit). <b>No MATLAB</b>, no license and no additional software needed.',
+    empf:'NEW VERSION 2', d1_t:'POLCARDIS for Windows', d1_p:'Completely redeveloped: small download, fast start, input and pole plan in one window.',
+    d1_l1:'Windows 10 / 11, 64-bit', d1_l2:'No MATLAB and no MATLAB Runtime needed', d1_l3:'Removes the old version 1.x if you wish',
+    groesse:'Size', laden:'Download',
     smart:'<b>Note on Windows:</b> when you run the installer for the first time, Windows SmartScreen may show “Windows protected your PC”, because the installer is not yet digitally signed. Click <b>“More info”</b> and then <b>“Run anyway”</b>.',
-    i_titel:'Installation', i1:'Download the installer (Web or Offline) and double-click it.',
-    i2:'Confirm the installation folder and click “Next”. The web installer downloads the MATLAB Runtime automatically the first time.',
-    i3:'Open POLCARDIS from the Start menu or the desktop icon. The first start takes a little longer.',
+    i_titel:'Installation', i1:'Download the installer and double-click it.',
+    i2:'Confirm the installation folder and click “Next”. If the old version 1.x is still installed, the installer offers to remove it.',
+    i3:'Open POLCARDIS from the Start menu or the desktop icon.',
     neu_in:'New in version', q_titel:'Frequently asked questions',
-    q1:'Do I need MATLAB?', a1:'No. The installers include or download the free MATLAB Runtime from MathWorks; no MATLAB license is needed. Only the “Package for MATLAB” requires your own MATLAB installation.',
-    q2:'What is the MATLAB Runtime?', a2:'A free runtime from MathWorks that lets programs made with MATLAB run without MATLAB – similar to Java or .NET. It is installed once and reused by later versions.',
+    q1:'Do I need MATLAB?', a1:'No. From version 2 on, POLCARDIS is a standalone program: neither MATLAB nor the MATLAB Runtime is needed.',
+    q2:'What happens to version 1.x?', a2:'The new installer detects the old version and offers to uninstall it. Your system files (.mat, .ssy) are kept and can still be opened.',
     q3:'How do I get new versions?', a3:'POLCARDIS checks at startup whether a new version has been released and offers to open this page. Simply install the new installer over the existing version; your system files (.mat, .ssy) are kept.',
     q4:'Does POLCARDIS cost anything?', a4:'No, the download is free.',
     q5:'How do I uninstall POLCARDIS?', a5:'Windows Settings › Apps › Installed apps › POLCARDIS › Uninstall.',
@@ -433,25 +393,17 @@ const T = {
     f2_t:'Croquis en vivo', f2_p:'Apoyos, articulaciones (M, Q, N) y giros se dibujan mientras escribes; los errores se marcan al instante.',
     f3_t:'Polplan reducido', f3_p:'Polos principales, secundarios y en el infinito por grupo cinemático – con la deformada, zoom y coordenadas al pasar el ratón.',
     f4_t:'Líneas de influencia', f4_p:'Libera la magnitud de fuerza y calcula el Polplan: la deformada da la línea de influencia de sistemas isostáticos.',
-    d_titel:'Descarga', d_einl:'Elige una de las tres opciones. La aplicación <b>no necesita MATLAB</b> ni licencia.',
-    empf:'RECOMENDADO', d1_t:'Instalador (Web)', d1_p:'Archivo pequeño. Durante la instalación se instala automáticamente el MATLAB Runtime gratuito.',
-    d1_l1:'Para la mayoría de usuarios', d1_l2:'Necesita internet durante la instalación', d1_l3:'Las actualizaciones luego pesan pocos MB',
-    groesse:'Tamaño', klein:'pocos MB (+ Runtime la primera vez)', laden:'Descargar',
-    d2_t:'Instalador (Offline)', d2_p:'Paquete completo: el MATLAB Runtime ya va incluido. No necesita internet durante la instalación.',
-    d2_l1:'Para equipos sin internet o con red restringida', d2_l2:'Para compartir por USB', d2_l3:'Archivo grande',
-    d3_t:'Paquete para MATLAB', d3_p:'Para quien ya tiene MATLAB: se instala en MATLAB y se inicia con el comando <code>polcardis</code>.',
-    d3_l1:'Requiere MATLAB <span class="mver">R2026b</span> con licencia', d3_l2:'Sin Runtime, descarga muy pequeña', d3_l3:'Doble clic en el archivo con MATLAB abierto',
-    v_mat:'¿Necesita MATLAB?', nein:'No', ja:'Sí', v_ja_mat:'Sí (R2026b)', v_net:'Internet durante la instalación',
-    v_dl:'Descarga', v_dl_web:'pequeña, el Runtime se descarga solo', v_dl_off:'grande (≈ 1 GB)', v_dl_mat:'muy pequeña',
-    v_upd:'Actualizaciones', v_upd_klein:'pocos MB', v_upd_gross:'otra vez completo', v_start:'Inicio del programa',
-    v_start_app:'Menú Inicio / escritorio', v_start_mat:'en MATLAB: polcardis',
+    d_titel:'Descarga', d_einl:'Un instalador para Windows 10 y 11 (64 bits). <b>No necesita MATLAB</b>, ni licencia, ni software adicional.',
+    empf:'NUEVA VERSIÓN 2', d1_t:'POLCARDIS para Windows', d1_p:'Desarrollado de nuevo por completo: descarga pequeña, inicio rápido, entrada y Polplan en una sola ventana.',
+    d1_l1:'Windows 10 / 11, 64 bits', d1_l2:'No necesita MATLAB ni MATLAB Runtime', d1_l3:'Si quieres, quita la versión antigua 1.x',
+    groesse:'Tamaño', laden:'Descargar',
     smart:'<b>Nota sobre Windows:</b> la primera vez que ejecutes el instalador, Windows SmartScreen puede mostrar «Windows protegió su PC», porque el instalador aún no tiene firma digital. Haz clic en <b>«Más información»</b> y luego en <b>«Ejecutar de todas formas»</b>.',
-    i_titel:'Instalación', i1:'Descarga el instalador (Web u Offline) y haz doble clic.',
-    i2:'Confirma la carpeta de instalación y pulsa «Siguiente». El instalador Web descarga el MATLAB Runtime automáticamente la primera vez.',
-    i3:'Abre POLCARDIS desde el menú Inicio o el icono del escritorio. El primer inicio tarda un poco más.',
+    i_titel:'Instalación', i1:'Descarga el instalador y haz doble clic.',
+    i2:'Confirma la carpeta de instalación y pulsa «Siguiente». Si aún está instalada la versión antigua 1.x, el instalador ofrece quitarla.',
+    i3:'Abre POLCARDIS desde el menú Inicio o el icono del escritorio.',
     neu_in:'Novedades de la versión', q_titel:'Preguntas frecuentes',
-    q1:'¿Necesito MATLAB?', a1:'No. Los instaladores incluyen o descargan el MATLAB Runtime gratuito de MathWorks; no hace falta licencia de MATLAB. Solo el «Paquete para MATLAB» requiere tener MATLAB instalado.',
-    q2:'¿Qué es el MATLAB Runtime?', a2:'Un entorno de ejecución gratuito de MathWorks que permite usar programas hechos con MATLAB sin MATLAB – parecido a Java o .NET. Se instala una vez y lo reutilizan las versiones posteriores.',
+    q1:'¿Necesito MATLAB?', a1:'No. Desde la versión 2, POLCARDIS es un programa independiente: no necesita ni MATLAB ni el MATLAB Runtime.',
+    q2:'¿Qué pasa con la versión 1.x?', a2:'El nuevo instalador detecta la versión antigua y ofrece desinstalarla. Tus archivos (.mat, .ssy) se conservan y se pueden seguir abriendo.',
     q3:'¿Cómo obtengo nuevas versiones?', a3:'POLCARDIS comprueba al iniciarse si hay una versión nueva y ofrece abrir esta página. Basta con instalar el nuevo instalador sobre la versión existente; tus archivos (.mat, .ssy) se conservan.',
     q4:'¿POLCARDIS cuesta algo?', a4:'No, la descarga es gratuita.',
     q5:'¿Cómo desinstalo POLCARDIS?', a5:'Configuración de Windows › Aplicaciones › Aplicaciones instaladas › POLCARDIS › Desinstalar.',
@@ -498,8 +450,7 @@ function daten() {
   document.getElementById('v').textContent = info.version;
   document.querySelectorAll('.vnum').forEach(e => e.textContent = info.version);
   document.getElementById('datum').textContent = info.datum || '';
-  document.querySelectorAll('.mver').forEach(e => e.textContent = info.matlab || 'R2026b');
-  for (const k of ['web', 'offline', 'matlab']) {
+  for (const k of ['setup']) {
     const d = info.dateien && info.dateien[k];
     if (!d) continue;
     document.getElementById('k_' + k).href = repo + '/releases/latest/download/' + d.name;
@@ -507,7 +458,6 @@ function daten() {
       (d.mb >= 1000 ? (d.mb / 1024).toFixed(1).replace('.', sprache === 'en' ? '.' : ',') + ' GB'
        : (d.mb < 10 ? d.mb.toFixed(1).replace('.', sprache === 'en' ? '.' : ',') : Math.round(d.mb)) + ' MB');
   }
-  document.getElementById('alle').href = repo + '/releases';
   const ul = document.getElementById('aend');
   ul.innerHTML = '';
   ((info.aenderungen || {})[sprache] || []).forEach(t => {

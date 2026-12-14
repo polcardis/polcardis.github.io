@@ -6,11 +6,7 @@ Haupt- und Nebenpole ebener Stabtragwerke: Systemeingabe, Systemskizze und reduz
 
 **Download:** https://polcardis.github.io/
 
-| Variante | Für wen | MATLAB nötig? |
-|---|---|---|
-| `POLCARDIS_Setup_Web.exe` | die meisten Nutzer (lädt das kostenlose MATLAB Runtime bei der Installation) | nein |
-| `POLCARDIS_Setup_Offline.exe` | Rechner ohne Internet (Runtime enthalten) | nein |
-| `POLCARDIS_MATLAB.mltbx` | Nutzer mit MATLAB R2026b | ja |
+`POLCARDIS_Setup.exe` – Installer für Windows 10/11 (64 Bit). Kein MATLAB und kein MATLAB Runtime nötig.
 
-Die Dateien stehen unter [Releases](https://github.com/polcardis/polcardis.github.io/releases).
+Die Datei steht unter [Releases](https://github.com/polcardis/polcardis.github.io/releases/latest).
 Dieses Repository enthält nur die Downloadseite, nicht den Programmcode.
